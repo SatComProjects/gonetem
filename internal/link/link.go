@@ -80,9 +80,12 @@ func CreateVethLink(name string, namespace netns.NsHandle, peerName string, peer
 		PeerNamespace: netlink.NsFd(peerNamespace),
 	}
 
-	// Both endpoint namespaces are explicit in the attributes, so the veth can
-	// be created from the current (root) namespace without a setns round trip.
-	if err := netlink.LinkAdd(veth); err != nil {
+	// Open the netlink handle in the first endpoint's namespace so the kernel's
+	// pre-creation name lookup (__rtnl_newlink) checks `namespace` rather than
+	// the server's root namespace (which may already have an `eth0`, e.g. in DinD).
+	if err := withNetlinkHandle(namespace, func(handle *netlink.Handle) error {
+		return handle.LinkAdd(veth)
+	}); err != nil {
 		return nil, fmt.Errorf("error when creating Veth: %v", err)
 	}
 

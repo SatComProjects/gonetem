@@ -139,6 +139,67 @@ func TestCreateVethLinkAcrossNamespaces(t *testing.T) {
 	}
 }
 
+func TestCreateVethLinkCollidingWithCallerNamespace(t *testing.T) {
+	testutil.RequireRoot(t)
+
+	runtime.LockOSThread()
+	defer runtime.UnlockOSThread()
+
+	orig, err := netns.Get()
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer orig.Close()
+
+	caller, err := netns.New()
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer caller.Close()
+
+	peer1Ns, err := netns.New()
+	if err != nil {
+		_ = netns.Set(orig)
+		t.Fatal(err)
+	}
+	defer peer1Ns.Close()
+
+	peer2Ns, err := netns.New()
+	if err != nil {
+		_ = netns.Set(orig)
+		t.Fatal(err)
+	}
+	defer peer2Ns.Close()
+
+	// Switch to `caller` and create an interface named "eth0" there, mirroring
+	// gonetem-server running inside a container whose root netns has eth0.
+	if err := netns.Set(caller); err != nil {
+		_ = netns.Set(orig)
+		t.Fatal(err)
+	}
+	defer func() { _ = netns.Set(orig) }()
+
+	dummy := &netlink.Dummy{LinkAttrs: netlink.LinkAttrs{Name: "eth0"}}
+	if err := netlink.LinkAdd(dummy); err != nil {
+		t.Fatalf("Unable to add colliding eth0 in caller netns: %v", err)
+	}
+
+	if _, err := CreateVethLink("eth0", peer1Ns, "eth0", peer2Ns); err != nil {
+		t.Fatalf("CreateVethLink failed when caller netns has eth0: %v", err)
+	}
+	defer DeleteLink("eth0", peer1Ns)
+
+	for label, ns := range map[string]netns.NsHandle{"peer1": peer1Ns, "peer2": peer2Ns} {
+		err := withNetlinkHandle(ns, func(handle *netlink.Handle) error {
+			_, err := handle.LinkByName("eth0")
+			return err
+		})
+		if err != nil {
+			t.Fatalf("eth0 missing in %s namespace: %v", label, err)
+		}
+	}
+}
+
 func TestLink_CreateBridge(t *testing.T) {
 	ns, teardown := setUpNetlinkTest(t)
 	defer teardown()

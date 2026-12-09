@@ -26,7 +26,7 @@ func withNetlinkHandle(ns netns.NsHandle, fn func(*netlink.Handle) error) error
 
 ## Link creation
 
-`CreateVethLink` sets both endpoint names and namespaces in the netlink attributes, so the pair is created from the root namespace in one request without a `setns` round trip:
+`CreateVethLink` opens a netlink handle in the first endpoint's namespace and sets both endpoint names and namespaces in the netlink attributes, so the pair is created in one request without a `setns` round trip and without colliding with existing interface names (such as `eth0`) in the server's root namespace:
 
 ```go
 veth := &netlink.Veth{
@@ -37,7 +37,9 @@ veth := &netlink.Veth{
     PeerName:      peerName,
     PeerNamespace: netlink.NsFd(peerNamespace),
 }
-netlink.LinkAdd(veth)
+withNetlinkHandle(namespace, func(handle *netlink.Handle) error {
+    return handle.LinkAdd(veth)
+})
 ```
 
 Notes:
