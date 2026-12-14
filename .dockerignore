@@ -1,0 +1,21 @@
+# Git / version control
+.git
+.gitmodules
+
+# Local build & cache artifacts
+bin/
+.gocache/
+.wtest
+coverage.out
+*.gnet
+
+# Python / test / editor caches
+.venv/
+venv/
+.pytest_cache/
+__pycache__/
+.vscode/
+
+# Documentation & tests (not needed in image)
+docs/
+tests/

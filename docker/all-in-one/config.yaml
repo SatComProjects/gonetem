@@ -1,0 +1,30 @@
+listen: "0.0.0.0:10110"
+tls:
+  enabled: false
+  ca: ""
+  cert: ""
+  key: ""
+workdir: /data/workdir
+docker:
+  nodes:
+    router:
+      image: mroy31/gonetem-frr
+    host:
+      image: mroy31/gonetem-host
+    server:
+      image: mroy31/gonetem-server
+    p4sw:
+      image: mroy31/gonetem-bmv2
+  extraNodes:
+    - type: satellite
+      image: jariassuarez/sgnt:satellite
+      volumes: []
+    - type: gndstation
+      image: jariassuarez/sgnt:ground-station
+      volumes: []
+update:
+  enabled: false
+  repository: https://github.com/satcomprojects/gonetem
+  branch: master
+  goVersion: "1.27.4"
+  workdir: ""
