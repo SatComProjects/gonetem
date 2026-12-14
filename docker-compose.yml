@@ -3,6 +3,13 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+      args:
+        - HTTP_PROXY
+        - HTTPS_PROXY
+        - NO_PROXY
+        - http_proxy
+        - https_proxy
+        - no_proxy
     image: jariassuarez/gonetem:1.0.0
     container_name: gonetem
     privileged: true
@@ -11,10 +18,16 @@ services:
     ports:
       - "${GONETEM_HOST_BIND:-127.0.0.1}:${GONETEM_HOST_PORT:-10110}:10110"
     environment:
-      GONETEM_PULL_IMAGES: ${GONETEM_PULL_IMAGES:-core}
-      GONETEM_VERBOSE: ${GONETEM_VERBOSE:-0}
-      GONETEM_DOCKERD_TIMEOUT: ${GONETEM_DOCKERD_TIMEOUT:-60}
-      GONETEM_DOCKERD_STORAGE_DRIVER: ${GONETEM_DOCKERD_STORAGE_DRIVER:-overlay2}
+      - GONETEM_PULL_IMAGES=${GONETEM_PULL_IMAGES:-core}
+      - GONETEM_VERBOSE=${GONETEM_VERBOSE:-0}
+      - GONETEM_DOCKERD_TIMEOUT=${GONETEM_DOCKERD_TIMEOUT:-60}
+      - GONETEM_DOCKERD_STORAGE_DRIVER=${GONETEM_DOCKERD_STORAGE_DRIVER:-overlay2}
+      - HTTP_PROXY
+      - HTTPS_PROXY
+      - NO_PROXY
+      - http_proxy
+      - https_proxy
+      - no_proxy
     volumes:
       - gonetem-docker:/var/lib/docker
       - gonetem-data:/data
