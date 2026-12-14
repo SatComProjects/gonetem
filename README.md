@@ -52,6 +52,19 @@ console (CLI + prompt) --gRPC/TLS--> server (root)
 Quick start
 -----------
 
+### Docker Compose (Docker-in-Docker)
+
+```bash
+# build/start the all-in-one server (exposes gRPC on 127.0.0.1:10110)
+docker compose up -d
+
+# connect from the host with gonetem-console
+gonetem-console create ./lab.gnet
+gonetem-console open ./lab.gnet
+```
+
+### Native Linux host
+
 ```bash
 # on the server host (installed from source or .deb)
 sudo systemctl start gonetem

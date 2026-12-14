@@ -283,6 +283,36 @@ Practical observations from the design:
 - link setup is parallel and fast (netlink), but each link creates a veth and at least one qdisc, which is visible in `dmesg` if you exhaust netlink buffers;
 - very large topologies (hundreds of nodes) benefit from raising `createConcurrency`/`startConcurrency` and from running with `-verbose` once to find the slow phase.
 
+## Docker-in-Docker (Docker Compose)
+
+You can run `gonetem-server` together with an isolated inner Docker daemon in a single privileged container via [`docker-compose.yml`](../docker-compose.yml):
+
+```bash
+docker compose up -d
+```
+
+This starts `jariassuarez/gonetem:1.0.0`, boots an inner `dockerd`, pre-pulls the node images on first startup, and exposes the gRPC endpoint on `127.0.0.1:10110` (so `gonetem-console` connects with its default `localhost:10110` setting).
+
+### Environment variables
+
+| Variable | Default | Description |
+|----|----|----|
+| `GONETEM_HOST_BIND` | `127.0.0.1` | Host interface to bind the gRPC port to. Set to `0.0.0.0` only with mutual TLS enabled. |
+| `GONETEM_HOST_PORT` | `10110` | Host port mapped to container port `10110`. |
+| `GONETEM_PULL_IMAGES` | `core` | Images pulled at startup: `core` (`frr`, `host`, `server`, `ovs`, `satellite`, `gndstation`), `all` (adds `bmv2`), or `none`. Already-cached images are skipped. |
+| `GONETEM_VERBOSE` | `0` | Set to `1` to pass `-verbose` to `gonetem-server`. |
+| `GONETEM_DOCKERD_TIMEOUT` | `60` | Seconds to wait for inner `dockerd` to become ready. |
+| `GONETEM_DOCKERD_STORAGE_DRIVER` | `overlay2` | Storage driver passed to inner `dockerd`. |
+
+### Persistence and custom configuration
+
+Two named volumes are created by default:
+
+- `gonetem-docker` (`/var/lib/docker`) — caches inner node images and container layers across restarts;
+- `gonetem-data` (`/data`) — stores project working directories (`/data/workdir`), `dockerd.log`, and optional TLS certificates (`/data/certs`).
+
+To customize server settings (additional `extraNodes`, concurrency limits, or mutual TLS), bind-mount your configuration file to `/etc/gonetem/config.yaml:ro` in `docker-compose.yml` (keeping `listen: "0.0.0.0:10110"` inside the container). Host kernel modules (`openvswitch`, `mpls_router`, `mpls_iptunnel`, `vrf`, `macvlan`) must still be available on the host kernel if your topologies use those features.
+
 ## See also
 
 - [Configuration](configuration.md) — all keys and concurrency tuning.
