@@ -14,7 +14,7 @@ import (
 // VERSION is a variable so release builds can override it with:
 //
 //	-ldflags "-X github.com/satcomprojects/gonetem/internal/options.VERSION=..."
-var VERSION = "1.0.0"
+var VERSION = "1.1.0"
 
 const (
 	IMAGE_VERSION         = "0.6.0"
