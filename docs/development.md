@@ -8,7 +8,7 @@ GoNetEm uses **specification-first development** and **Red-Green-Refactor**. AI 
 
 Required:
 
-- Go **1.27.4+** (the version declared in `go.mod`);
+- Go **1.27.5+** (the version declared in `go.mod`);
 
 - GNU Make;
 

@@ -216,7 +216,7 @@ update:
   enabled: false
   repository: https://github.com/satcomprojects/gonetem
   branch: master
-  goVersion: "1.27.4"
+  goVersion: "1.27.5"
   workdir: ""     # empty: a temporary directory is used and removed on success
 ```
 
@@ -295,7 +295,7 @@ Values are read once at startup; changing them requires a server restart.
 | `update.enabled` | bool | `false` | Must be `true` for `ServerUpdate` to run; otherwise the RPC fails with `update is disabled`. |
 | `update.repository` | string | `https://github.com/satcomprojects/gonetem` | Git repository cloned (`--depth 1`) to build the new version. |
 | `update.branch` | string | `master` | Branch or tag checked out during the clone. |
-| `update.goVersion` | string | `1.27.4` | Go toolchain downloaded from `https://go.dev/dl` if not already present in the work directory. |
+| `update.goVersion` | string | `1.27.5` | Go toolchain downloaded from `https://go.dev/dl` if not already present in the work directory. |
 | `update.workdir` | string | `""` | Clone/build directory. Empty means a temporary directory, removed after a successful update and kept for debugging after a failure. |
 
 The update requires `git`, `make`, `systemctl` and write access to `/usr/local/bin`. It is serialized by a server-side mutex: a second concurrent update receives `an update is already running`. Only `amd64` and `arm64` are supported.
