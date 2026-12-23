@@ -63,7 +63,7 @@ The self-update feature (`gonetem-console update`) only supports `amd64` and `ar
 
 ### Toolchain
 
-- Go **1.27.4** or newer (`go.mod` declares `go 1.27.4`).
+- Go **1.27.5** or newer (`go.mod` declares `go 1.27.5`).
 - GNU Make.
 - `protoc`, `protoc-gen-go` and `protoc-gen-go-grpc` if you modify the gRPC contract.
 

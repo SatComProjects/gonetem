@@ -45,7 +45,7 @@ The failure without root/Docker is itself a finding: the current suite mixes uni
 
 ### Security baseline (after the dependency upgrade)
 
-Go **1.27.4**, Docker **v28.5.2**, `x/net` **v0.63.0**, gRPC **v1.85.0** and OpenTelemetry **v1.47.0**. `govulncheck` is a required CI check through `scripts/check-vulnerabilities.sh`. Two Docker advisories remain in `.govulncheck-allow`: they affect Moby daemon AuthZ/plugin code, while GoNetEm imports only the Docker client; the module has no fixed release. Re-review them when the Docker client module picks up the fix.
+Go **1.27.5**, Docker **v28.5.2**, `x/net` **v0.64.0**, gRPC **v1.85.0** and OpenTelemetry **v1.47.0**. `govulncheck` is a required CI check through `scripts/check-vulnerabilities.sh`. Two Docker advisories remain in `.govulncheck-allow`: they affect Moby daemon AuthZ/plugin code, while GoNetEm imports only the Docker client; the module has no fixed release. Re-review them when the Docker client module picks up the fix.
 
 ## Target architecture
 
@@ -372,7 +372,7 @@ Phases 3, 4 and 7 can progress in parallel once Phase 2 lands, provided their wr
 | Unit coverage (non-generated) | 26.5 % after Phase 0 | Phase 9 ratchet: 46 % total, 64.5 % server, 9 % console, 34 % Docker, 52 % namespace, 12 % link, 83 % OVS (measured 46.2/64.9/9.4/35.3/53.2/12.4/84.1) | 60 % overall deferred (ADR-0005); 80-100 % critical pure logic reached |
 | Race detector | Passes on packages that run | Phase 1: `make test-race` passes with `-shuffle=on` | Required; no known race |
 | Dependency violations | Not enforced | 0 via `depguard` | 0 as packages split |
-| Vulnerabilities | 40 reachable findings with Go 1.24.13; after the Go 1.27.4/dependency upgrade, 2 reviewed Docker daemon-only exceptions remain | Blocking via `scripts/check-vulnerabilities.sh` and `.govulncheck-allow` | 0 unreviewed findings; re-review the Docker exceptions on upgrade |
+| Vulnerabilities | 40 reachable findings with Go 1.24.13; after the Go 1.27.5/dependency upgrade, 2 reviewed Docker daemon-only exceptions remain | Blocking via `scripts/check-vulnerabilities.sh` and `.govulncheck-allow` | 0 unreviewed findings; re-review the Docker exceptions on upgrade |
 | Flaky tests | Unknown (environment-dependent failures) | Classified | Less than 5 % nightly flake rate, each with an issue |
 | PR scope | No rule | Review guideline | At most ~400 changed lines excluding tests/generated, or split |
 

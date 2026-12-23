@@ -32,6 +32,11 @@ jobs:
           cache: pip
           cache-dependency-path: tests/requirements.txt
 
+      - name: Install iperf3 for namespace traffic tests
+        run: |
+          sudo apt-get update
+          sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y iperf3
+
       - name: Load MPLS kernel modules
         run: sudo modprobe mpls_router mpls_iptunnel || true
 
