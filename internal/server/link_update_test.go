@@ -54,10 +54,10 @@ func TestLinkUpdateConcurrentDistinctLinks(t *testing.T) {
 	wg.Wait()
 
 	if got := linkAB.Config.GetPeer1QoS().Delay; got != 10 {
-		t.Fatalf("link AB delay = %d, want 10", got)
+		t.Fatalf("link AB delay = %g, want 10", got)
 	}
 	if got := linkCD.Config.GetPeer1QoS().Delay; got != 20 {
-		t.Fatalf("link CD delay = %d, want 20", got)
+		t.Fatalf("link CD delay = %g, want 20", got)
 	}
 }
 

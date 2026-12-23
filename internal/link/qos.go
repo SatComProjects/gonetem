@@ -2,6 +2,7 @@ package link
 
 import (
 	"fmt"
+	"math"
 	"time"
 
 	"github.com/florianl/go-tc"
@@ -58,7 +59,7 @@ const (
 
 // QoS groups the parameters needed to configure one link direction.
 type QoS struct {
-	Delay      int
+	Delay      float64
 	Jitter     int
 	Loss       float64
 	Rate       int
@@ -68,7 +69,7 @@ type QoS struct {
 	TxQueuelen int // interface tx queue length in packets; <= 0 keeps the default
 }
 
-func tbfQdisc(devID netlink.Link, delay, rate int, bufFactor float64, burst int) tc.Object {
+func tbfQdisc(devID netlink.Link, delay float64, rate int, bufFactor float64, burst int) tc.Object {
 	linklayerEthernet := uint8(1)
 
 	tbfBurst := uint32(rate * 4 / 8.0) // rate (in bps) / 250 HZ
@@ -76,7 +77,7 @@ func tbfQdisc(devID netlink.Link, delay, rate int, bufFactor float64, burst int)
 		tbfBurst = uint32(burst)
 	}
 
-	limit := uint32(bufFactor * float64(rate) * float64(delay) / 8.0) // rate * latency * BDPFactor
+	limit := uint32(bufFactor * float64(rate) * delay / 8.0) // rate * latency * BDPFactor
 	if limit == 0 && rate > 0 {
 		// A zero limit is not a usable TBF; hold at least one MTU.
 		limit = 1514
@@ -122,8 +123,13 @@ func effectiveTxQueuelen(qlen int) int {
 	return qlen
 }
 
-func netemQdisc(devID netlink.Link, delay int, jitter int, loss float64, limit int, handle uint32, parent uint32) (tc.Object, error) {
-	latency, err := formatTime(delay)
+func netemQdisc(devID netlink.Link, delay float64, jitter int, loss float64, limit int, handle uint32, parent uint32) (tc.Object, error) {
+	if delay < 0 || math.IsNaN(delay) || delay > float64(math.MaxUint32)/1000 {
+		return tc.Object{}, fmt.Errorf("invalid delay: %g ms", delay)
+	}
+	ns := int64(math.Round(delay * float64(time.Millisecond)))
+	// Keep the legacy tick field for readers without LATENCY64.
+	tcTime, err := core.Duration2TcTime(time.Duration(ns))
 	if err != nil {
 		return tc.Object{}, err
 	}
@@ -143,8 +149,9 @@ func netemQdisc(devID netlink.Link, delay int, jitter int, loss float64, limit i
 		Attribute: tc.Attribute{
 			Kind: "netem",
 			Netem: &tc.Netem{
+				Latency64: &ns,
 				Qopt: tc.NetemQopt{
-					Latency: latency,
+					Latency: core.Time2Tick(tcTime),
 					Jitter:  jitterTicks,
 					Limit:   effectiveNetemLimit(limit),
 					Loss:    formatPercent(loss),

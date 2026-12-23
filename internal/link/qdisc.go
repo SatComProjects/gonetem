@@ -19,7 +19,7 @@ func tcLogger() *logrus.Entry {
 // When both rate limiting (tbf) and netem are required, netem must be attached
 // as a child of the tbf inner queue (parent tbfInnerParent) rather than at the
 // root, because Linux only allows one root qdisc per interface.
-func Netem(ifname string, namespace netns.NsHandle, delay int, jitter int, loss float64, change bool, parent uint32, handle uint32) error {
+func Netem(ifname string, namespace netns.NsHandle, delay float64, jitter int, loss float64, change bool, parent uint32, handle uint32) error {
 	return withNetns(namespace, func() error {
 		// get interface ID
 		devID, err := netlink.LinkByName(ifname)
@@ -58,7 +58,7 @@ func Netem(ifname string, namespace netns.NsHandle, delay int, jitter int, loss 
 	})
 }
 
-func CreateTbf(ifname string, namespace netns.NsHandle, delay, rate int, bufFactor float64, burst int, change bool) error {
+func CreateTbf(ifname string, namespace netns.NsHandle, delay float64, rate int, bufFactor float64, burst int, change bool) error {
 	return withNetns(namespace, func() error {
 		// get interface ID
 		devID, err := netlink.LinkByName(ifname)
@@ -184,7 +184,7 @@ func applyQoSAt(rtnl *tc.Tc, op QoSOperation) (hasTbf, hasNetem bool, err error)
 	}
 
 	if op.QoS.Rate > 0 {
-		qdisc := tbfQdisc(devID, op.QoS.Delay+op.QoS.Jitter, op.QoS.Rate, op.QoS.Buffer, op.QoS.Burst)
+		qdisc := tbfQdisc(devID, op.QoS.Delay+float64(op.QoS.Jitter), op.QoS.Rate, op.QoS.Buffer, op.QoS.Burst)
 		if op.ChangeTbf {
 			if err := rtnl.Qdisc().Change(&qdisc); err != nil {
 				return false, false, fmt.Errorf("could not change qdisc tbf to %s: %w", op.IfName, err)

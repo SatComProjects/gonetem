@@ -8,7 +8,7 @@ and AI agents must also follow [`AGENTS.md`](AGENTS.md).
 
 ## Quick start
 
-Requirements: Go 1.27.4+, GNU Make, `golangci-lint` v2.15+, Docker, and a Linux
+Requirements: Go 1.27.5+, GNU Make, `golangci-lint` v2.15+, Docker, and a Linux
 host. Root is required for the server and for kernel-level tests.
 
 ```bash

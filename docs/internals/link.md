@@ -122,8 +122,8 @@ Consequences visible to users:
 
 | Parameter | Kernel unit | Conversion |
 |----|----|----|
-| `delay` | tc ticks | `core.Duration2TcTime(delay ms)` → `Time2Tick` |
-| `jitter` | tc ticks | same conversion; validation requires a non-zero delay |
+| `delay` | nanoseconds | Fractional ms rounded to the nearest ns via `TCA_NETEM_LATENCY64`. Legacy ticks are also sent. |
+| `jitter` | tc ticks | Integer milliseconds converted to ticks. Requires non-zero delay. |
 | `loss` | 32-bit fraction | `uint32(percent / 100 * 2^32-1)` |
 | `rate` | bytes/s | `kbps * 125` |
 | `burst` | bytes | explicit value, otherwise `rate * 4 / 8` (half the rate value: 500 bytes at 1000 kbit/s) |

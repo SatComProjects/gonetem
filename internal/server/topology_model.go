@@ -2,6 +2,7 @@ package server
 
 import (
 	"fmt"
+	"math"
 	"strconv"
 	"strings"
 	"sync"
@@ -13,7 +14,7 @@ import (
 
 type QoSConfig struct {
 	Loss       float64 `yaml:",omitempty"` // percent
-	Delay      int     `yaml:",omitempty"` // ms
+	Delay      float64 `yaml:",omitempty"` // ms
 	Jitter     int     `yaml:",omitempty"` // ms
 	Rate       int     `yaml:",omitempty"` // kbps
 	Buffer     float64 `yaml:",omitempty"` // BDP scale factor
@@ -26,7 +27,7 @@ type LinkConfig struct {
 	Peer1      string
 	Peer2      string
 	Loss       float64 `yaml:",omitempty"` // percent
-	Delay      int     `yaml:",omitempty"` // ms
+	Delay      float64 `yaml:",omitempty"` // ms
 	Jitter     int     `yaml:",omitempty"` // ms
 	Rate       int     `yaml:",omitempty"` // kbps
 	Buffer     float64 `yaml:",omitempty"` // BDP scale factor
@@ -55,7 +56,7 @@ func (q QoSConfig) WithDefaults() QoSConfig {
 }
 
 func (q QoSConfig) validate(prefix string) error {
-	if q.Delay < 0 || q.Delay > maxDelayMS {
+	if math.IsNaN(q.Delay) || q.Delay < 0 || (q.Delay > 0 && q.Delay < 1e-6) || q.Delay > maxDelayMS {
 		return fmt.Errorf("%s delay must be in [0, %d] ms", prefix, maxDelayMS)
 	}
 	if q.Jitter < 0 || q.Jitter > maxDelayMS {

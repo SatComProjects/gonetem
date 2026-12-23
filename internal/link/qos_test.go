@@ -144,3 +144,13 @@ func FuzzFormatTime(f *testing.F) {
 		}
 	})
 }
+
+func TestNetemNanosecondDelay(t *testing.T) {
+	q, err := netemQdisc(&netlink.Dummy{}, 0.123457, 0, 0, 0, 0, 0)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if q.Netem.Latency64 == nil || *q.Netem.Latency64 != 123457 {
+		t.Fatal("missing explicit nanosecond latency")
+	}
+}

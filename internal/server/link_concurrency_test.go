@@ -202,7 +202,7 @@ func TestSynchroniseTopologyConcurrentWithLinkChanges(t *testing.T) {
 			for j := 0; j < 10; j++ {
 				_ = manager.LinkUpdate(LinkConfig{
 					Peer1: "A.0", Peer2: "B.0",
-					Peer1QoS: QoSConfig{Delay: i + j},
+					Peer1QoS: QoSConfig{Delay: float64(i + j)},
 				}, false)
 			}
 		}(i)

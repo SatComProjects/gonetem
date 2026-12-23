@@ -11,7 +11,7 @@ update:
   enabled: true
   repository: https://github.com/satcomprojects/gonetem
   branch: master
-  goVersion: "1.27.4"
+  goVersion: "1.27.5"
   workdir: ""
 ```
 
