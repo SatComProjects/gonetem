@@ -6,6 +6,13 @@ func getLinkConfigFromRequest(request *proto.LinkRequest) LinkConfig {
 	return getLinkConfig(request.GetLink())
 }
 
+func delayMS(q *proto.LinkConfig_QoSConfig) float64 {
+	if ns := q.GetDelayNs(); ns != 0 {
+		return float64(ns) / 1e6
+	}
+	return float64(q.GetDelay())
+}
+
 func getLinkConfig(rLink *proto.LinkConfig) LinkConfig {
 	p1qos := rLink.GetPeer1Qos()
 	p2qos := rLink.GetPeer2Qos()
@@ -14,7 +21,7 @@ func getLinkConfig(rLink *proto.LinkConfig) LinkConfig {
 		Peer2: rLink.GetPeer2(),
 		Peer1QoS: QoSConfig{
 			Loss:       float64(p1qos.GetLoss()),
-			Delay:      int(p1qos.GetDelay()),
+			Delay:      delayMS(p1qos),
 			Jitter:     int(p1qos.GetJitter()),
 			Rate:       int(p1qos.GetRate()),
 			Buffer:     float64(p1qos.GetBuffer()),
@@ -24,7 +31,7 @@ func getLinkConfig(rLink *proto.LinkConfig) LinkConfig {
 		},
 		Peer2QoS: QoSConfig{
 			Loss:       float64(p2qos.GetLoss()),
-			Delay:      int(p2qos.GetDelay()),
+			Delay:      delayMS(p2qos),
 			Jitter:     int(p2qos.GetJitter()),
 			Rate:       int(p2qos.GetRate()),
 			Buffer:     float64(p2qos.GetBuffer()),

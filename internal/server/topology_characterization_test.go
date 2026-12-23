@@ -41,7 +41,7 @@ func TestTopologyLoadNamespaceNodesAndLinks(t *testing.T) {
 		t.Fatalf("GetLink(n2.0, n1.0) returned an error: %v", err)
 	}
 	if link12.Config.Delay != 5 {
-		t.Errorf("link n1-n2 delay = %d, want 5", link12.Config.Delay)
+		t.Errorf("link n1-n2 delay = %g, want 5", link12.Config.Delay)
 	}
 	if link12.Peer1.Node.GetName() != "n1" || link12.Peer2.Node.GetName() != "n2" {
 		t.Errorf("unexpected peer orientation: %s-%s",

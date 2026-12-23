@@ -74,7 +74,7 @@ func TestLinkSyncManyRunsDeletesAddsUpdatesAndPreservesOrder(t *testing.T) {
 		t.Fatalf("updated link is missing: %v", err)
 	}
 	if got := updated.Config.GetPeer1QoS().Delay; got != 10 {
-		t.Fatalf("updated delay = %d, want 10", got)
+		t.Fatalf("updated delay = %g, want 10", got)
 	}
 
 	data, err := os.ReadFile(filepath.Join(manager.path, networkFilename))

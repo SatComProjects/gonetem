@@ -158,7 +158,7 @@ Link keys:
 |----|----|----|----|
 | `peer1` | string | — | First endpoint, `<node>.<ifIndex>`. Mandatory. |
 | `peer2` | string | — | Second endpoint, `<node>.<ifIndex>`. Mandatory. |
-| `delay` | int (ms) | `0` | One-way egress delay applied to each direction. |
+| `delay` | float (ms) | `0` | One-way egress delay per direction. The smallest positive value is `0.000001` ms (1 ns). |
 | `jitter` | int (ms) | `0` | Delay variation. Requires a non-zero delay. |
 | `loss` | float (%) | `0` | Packet loss percentage, `0`–`100`. |
 | `rate` | int (kbit/s) | `0` | Token-bucket rate limit. Requires a non-zero delay. |

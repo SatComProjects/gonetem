@@ -136,7 +136,7 @@ func TestTopology_UpdateLink(t *testing.T) {
 		topology      string
 		peer1         string
 		peer2         string
-		delay         int
+		delay         float64
 		jitter        int
 		loss          float64
 		expectedError bool
@@ -203,7 +203,7 @@ func TestTopology_UpdateLink(t *testing.T) {
 				link, _, _ := topology.GetLink(tt.peer1, tt.peer2)
 				if link.Config.Delay != tt.delay || link.Config.Jitter != tt.jitter {
 					t.Errorf(
-						"Delay or jitter have wrong value: %d|%d %d|%d",
+						"Delay or jitter have wrong value: %g|%g %d|%d",
 						link.Config.Delay, tt.delay, link.Config.Jitter, tt.jitter,
 					)
 				}

@@ -104,7 +104,7 @@ func TestLinkUpdateManyStoppedTopologyUpdatesConfig(t *testing.T) {
 		t.Fatalf("unexpected outcomes: %#v", outcomes)
 	}
 	if got := linkAB.Config.GetPeer1QoS().Delay; got != 10 {
-		t.Fatalf("config delay = %d, want 10", got)
+		t.Fatalf("config delay = %g, want 10", got)
 	}
 }
 

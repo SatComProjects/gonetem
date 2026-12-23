@@ -3638,7 +3638,9 @@ type LinkConfig_QoSConfig struct {
 	Limit uint32 `protobuf:"varint,9,opt,name=limit,proto3" json:"limit,omitempty"`
 	// interface transmit queue length in packets. 0 keeps the server
 	// default (1000).
-	Txqueuelen    uint32 `protobuf:"varint,10,opt,name=txqueuelen,proto3" json:"txqueuelen,omitempty"`
+	Txqueuelen uint32 `protobuf:"varint,10,opt,name=txqueuelen,proto3" json:"txqueuelen,omitempty"`
+	// Exact propagation delay in ns. Zero falls back to delay (ms).
+	DelayNs       int64 `protobuf:"varint,11,opt,name=delay_ns,json=delayNs,proto3" json:"delay_ns,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -3725,6 +3727,13 @@ func (x *LinkConfig_QoSConfig) GetLimit() uint32 {
 func (x *LinkConfig_QoSConfig) GetTxqueuelen() uint32 {
 	if x != nil {
 		return x.Txqueuelen
+	}
+	return 0
+}
+
+func (x *LinkConfig_QoSConfig) GetDelayNs() int64 {
+	if x != nil {
+		return x.DelayNs
 	}
 	return 0
 }
@@ -4064,13 +4073,13 @@ const file_internal_proto_netem_proto_rawDesc = "" +
 	"\fBRIDGE_COUNT\x10\x01\x12\x0e\n" +
 	"\n" +
 	"NODE_CLOSE\x10\x02\x12\x10\n" +
-	"\fBRIDGE_CLOSE\x10\x03\"\xf2\x02\n" +
+	"\fBRIDGE_CLOSE\x10\x03\"\x8d\x03\n" +
 	"\n" +
 	"LinkConfig\x12\x14\n" +
 	"\x05peer1\x18\x01 \x01(\tR\x05peer1\x12\x14\n" +
 	"\x05peer2\x18\x02 \x01(\tR\x05peer2\x127\n" +
 	"\bpeer1qos\x18\x03 \x01(\v2\x1b.netem.LinkConfig.QoSConfigR\bpeer1qos\x127\n" +
-	"\bpeer2qos\x18\x04 \x01(\v2\x1b.netem.LinkConfig.QoSConfigR\bpeer2qos\x1a\xc5\x01\n" +
+	"\bpeer2qos\x18\x04 \x01(\v2\x1b.netem.LinkConfig.QoSConfigR\bpeer2qos\x1a\xe0\x01\n" +
 	"\tQoSConfig\x12\x12\n" +
 	"\x04loss\x18\x03 \x01(\x02R\x04loss\x12\x14\n" +
 	"\x05delay\x18\x04 \x01(\x05R\x05delay\x12\x16\n" +
@@ -4082,7 +4091,8 @@ const file_internal_proto_netem_proto_rawDesc = "" +
 	"\n" +
 	"txqueuelen\x18\n" +
 	" \x01(\rR\n" +
-	"txqueuelen\"^\n" +
+	"txqueuelen\x12\x19\n" +
+	"\bdelay_ns\x18\v \x01(\x03R\adelayNs\"^\n" +
 	"\vLinkRequest\x12\x14\n" +
 	"\x05prjId\x18\x01 \x01(\tR\x05prjId\x12%\n" +
 	"\x04link\x18\x02 \x01(\v2\x11.netem.LinkConfigR\x04link\x12\x12\n" +

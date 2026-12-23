@@ -22,7 +22,7 @@ func TestLinkAddDelCharacterization(t *testing.T) {
 		t.Fatalf("GetLink returned an error: %v", err)
 	}
 	if link.Config.Delay != 10 {
-		t.Errorf("delay = %d, want 10", link.Config.Delay)
+		t.Errorf("delay = %g, want 10", link.Config.Delay)
 	}
 	if link.Config.Buffer != 1.0 {
 		t.Errorf("buffer = %v, want the default 1.0", link.Config.Buffer)

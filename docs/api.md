@@ -541,7 +541,7 @@ Concurrency notes:
 | `VrrpOptions` | `interface`, `group`, `address` |
 | `MgntOptions` | `enable`, `address` |
 | `LinkConfig` | `peer1`, `peer2`, `peer1qos`, `peer2qos` |
-| `LinkConfig.QoSConfig` | `loss` (float), `delay` (int ms), `jitter` (int ms), `rate` (int kbit/s), `buffer` (float), `burst` (int bytes), `limit` (uint32 packets), `txqueuelen` (uint32 packets) |
+| `LinkConfig.QoSConfig` | `loss` (float), `delay` (int ms), `delay_ns` (int64 ns, overrides `delay` when nonzero), `jitter` (int ms), `rate` (int kbit/s), `buffer` (float), `burst` (int bytes), `limit` (uint32 packets), `txqueuelen` (uint32 packets) |
 | `LinkRequest` | `prjId`, `link`, `sync` |
 | `Status` | `code` (`StatusCode`), `error` |
 | `AckResponse` | `status` |
