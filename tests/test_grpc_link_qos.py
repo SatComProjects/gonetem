@@ -509,7 +509,8 @@ def _iperf_rate_once(project, source: str, destination: str) -> float:
     response = _run_command(
         project,
         source,
-        ["iperf3", "-c", destination, "-t", "2", "-p", port, "-J"],
+        # Exclude TCP startup and sample across multiple shaping intervals.
+        ["iperf3", "-c", destination, "-O", "2", "-t", "8", "-p", port, "-J"],
         "iperf3 client",
     )
     data = json.loads(response.stdout.decode(errors="replace"))
